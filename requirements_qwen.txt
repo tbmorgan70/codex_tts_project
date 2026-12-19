@@ -1,0 +1,7 @@
+# Install the matching torch/torchaudio CUDA wheels first; see setup_qwen.ps1.
+-r requirements_studio.txt
+qwen-tts==0.1.1
+transformers==4.57.3
+huggingface_hub==0.36.2
+# Latest Gradio needs a newer HF Hub than Qwen's pinned Transformers permits.
+gradio==6.17.3

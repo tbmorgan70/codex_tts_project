@@ -1,0 +1,99 @@
+:root{--violet:#b69dff}
+.designTitle{justify-content:flex-start;margin:0 0 21px}
+.designTitle .tag{background:#e9edf4}
+.designTitle h1{margin-right:3px;font-size:28px;letter-spacing:-.9px}
+.designGrid{display:grid;grid-template-columns:minmax(375px, .92fr) minmax(0,1.08fr);gap:var(--gap);align-items:start}
+.designForm h2 label{font:inherit}
+.designForm p{margin:7px 0 15px;font-size:14px}
+.designForm textarea{background:#fafbfd;border:1px solid #d9dee8;color:#232d41;width:100%;border-radius:10px;padding:13px 14px;line-height:1.55;font-size:16px;min-height:84px}
+.designForm textarea:focus{background:white}
+#brief{height:clamp(146px,19vh,206px)}
+.starters{gap:8px;flex-wrap:wrap;margin-top:11px}
+.starters button{color:#465774;background:#f7f9fd;font-weight:520;height:29px;font-size:12px;padding:0 10px}
+.starters button:hover{color:var(--blue);border-color:#b8c7ff}
+.lineTitle{margin:23px 0 9px;justify-content:space-between;border-top:1px solid var(--line);padding-top:17px}
+#auditionText{height:111px}
+.scriptHelp{justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin:9px 0 19px}
+#lineCount{font:12px var(--mono);white-space:nowrap}
+.designRack{display:grid;min-width:0;gap:var(--gap)}
+.designRack .card{min-width:0}
+.auditions{padding-block:var(--pad)}
+.auditions .heading{justify-content:space-between;margin-bottom:11px;flex-wrap:wrap}
+.auditions h2{font-size:20px}
+#designHistory{width:auto;max-width:100%;color:#ccd6ed;background:#ffffff0a;border-color:#ffffff33;height:32px;font-size:12px;padding:0 5px 0 9px}
+#designHistory option{color:#20283a;background:white}
+.candidate{display:flex;align-items:center;gap:15px;min-height:84px;padding:12px 0;--wave:#83aaff}
+.candidate:nth-child(2){--wave:#70d9d5}
+.candidate:nth-child(3){--wave:var(--violet)}
+.candidate+.candidate,.auditions #designDetails{border-top:1px solid #ffffff1c}
+.candidate strong{font:600 16px var(--mono);color:var(--wave)}
+.candidate .round{background:#ffffff12;border:1px solid #ffffff39;color:white;width:39px;height:39px}
+.candidate .round:hover,.candidate .round.audible{background:var(--wave)!important;color:#151e34}
+.miniWave{flex:1;min-width:0;color:var(--wave);position:relative}
+.miniWave canvas{display:block;width:100%;height:47px}
+.candidate:has(.audible) .miniWave:after{content:"";position:absolute;top:0;bottom:0;left:var(--position,0%);border-left:2px solid white}
+.candidate .takeTime{color:#c1cce0}
+.candidate .btn{background:#ffffff09;color:#e8eeff;border-color:#ffffff36;min-width:111px}
+.candidate .btn:hover{background:#ffffff1d}
+.candidate .btn.kept{color:#95ead9}
+.auditions p{color:#c6cfe3;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.auditions .waiting{padding:36px 8%;text-align:center}
+.auditions .link{color:#a5beff;margin-top:12px}
+.auditions .link:hover{color:white}
+.savedPanel h2{margin:0;font-size:19px}
+.savedRow{display:flex;align-items:center;gap:12px;padding:14px 0 0;min-width:0}
+.savedRow+.savedRow{border-top:1px solid var(--line);margin-top:14px}
+.savedRow .icon{margin:0 -5px 0 -8px}
+.savedRow .identity small{white-space:nowrap}
+.savedRow .btn{color:var(--blue)}
+.saveForm label{display:block;margin-top:19px}
+.saveForm input{margin-top:7px}
+#dialogTitle,.menu small{overflow-wrap:anywhere}
+#voiceButton #description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#generate:has(+[hidden]){padding:0}
+#customNote .link{margin-top:4px}
+#designProgress #progress{min-height:51px;height:auto;padding-block:9px}
+#designProgress .spinner{flex:none}
+@media(max-width:1100px){
+ .candidate{gap:10px;min-height:77px}
+ .designForm kbd{display:none}
+ .designGrid{grid-template-columns:minmax(350px,.95fr) minmax(0,1.05fr)}
+ .savedRow{gap:8px}
+ .tabs button{gap:4px}
+ .tabs svg{width:14px}
+}
+@media(max-width:850px){
+ .designGrid{display:block}
+ .designRack{margin-top:var(--gap)}
+ .designTitle{margin-bottom:15px}
+ .designTitle h1{font-size:24px}
+ #brief{height:156px}
+}
+@media(max-width:660px){
+ .bar{height:auto;flex-wrap:wrap;gap:0;justify-content:space-between;padding-top:12px}
+ .bar nav{width:100%;order:3;margin:0;justify-content:space-between;height:46px;gap:6px}
+ nav a{gap:5px}
+ nav svg{display:inline}
+ .candidate{gap:9px;min-height:67px}
+ .candidate .round{width:34px;height:34px}
+ .candidate .btn{min-width:0;padding-inline:9px}
+ .miniWave canvas{height:37px}
+ .candidate .takeTime{font-size:11px}
+ .savedRow .avatar{width:32px;height:32px}
+ .savedRow .identity strong{font-size:14px}
+ .savedRow .btn{padding:0 8px}
+ .starters{gap:5px}
+ .starters button{padding-inline:7px}
+}
+@media(max-width:420px){
+ .candidate .btn span,.savedRow .avatar,.tabs svg,nav svg{display:none}
+ .candidate .btn{width:35px}
+ .scriptHelp{font-size:12px}
+ .designTitle h1{font-size:21px}
+ .designTitle .tag{font-size:11px}
+ .designForm textarea{font-size:15px}
+ .auditions .heading{gap:8px}
+ #designHistory{width:100%}
+ .lineTitle{gap:2px}
+ .lineTitle label{font-size:13px}
+}

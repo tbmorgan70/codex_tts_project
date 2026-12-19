@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formant — Voice studio</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/beats.css">
+  <link rel="stylesheet" href="/designer.css">
+  <link rel="stylesheet" href="/punch.css">
+  <script src="/icons.js" defer></script>
+  <script src="/designer.js" defer></script>
+  <script src="/studio.js" defer></script>
+  <script src="/beats.js" defer></script>
+  <script src="/punch.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="#studio" class="logo"><img src="/mark.svg" alt="">Formant</a>
+      <nav aria-label="Workspace">
+        <a href="#studio" id="homeNav" class="selected"><i data-i="mix"></i>Studio</a>
+        <a href="#designer" id="designNav"><i data-i="design"></i>Voice Designer</a>
+        <a href="#library" id="libNav"><i data-i="layers"></i>Library</a>
+      </nav>
+      <div class="fill"></div>
+      <span class="status" title="Runs on this computer"><b></b><span id="connection">Local mode</span></span>
+      <span class="separator"></span>
+      <button id="preferences" class="icon" title="Settings" aria-label="Settings"><i data-i="settings"></i></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="studio">
+      <div class="column left">
+        <section class="card script" id="editor">
+          <div class="heading">
+            <h2><i data-i="file"></i>Script</h2>
+            <button class="btn small" id="import"><i data-i="upload"></i>Import script</button>
+            <button class="icon" id="scriptMore" title="Script options" aria-label="Script options"><i data-i="more"></i></button>
+            <input id="textFile" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+          </div>
+          <textarea aria-label="Text script" id="text" spellcheck="true" maxlength="12000" placeholder="Type, paste, or drop your script here…"></textarea>
+          <div class="row scriptInfo">
+            <label class="lang"><i data-i="globe"></i><select id="language" aria-label="Script language"></select><i data-i="down"></i></label>
+            <div class="fill"></div>
+            <span id="count"></span><span class="point"></span><span id="duration"></span>
+          </div>
+          <div id="actions">
+            <button id="generate" class="primary"><i data-i="wave"></i><span id="generateLabel">Generate speech</span><kbd>Ctrl ↵</kbd></button>
+            <button id="compare" title="Compare three performances" aria-label="Compare three performances"><i data-i="down"></i></button>
+          </div>
+          <div id="progress" hidden role="status"><span class="spinner"></span><span id="stage"></span><span id="elapsed"></span><button id="cancel">Cancel</button></div>
+          <div class="error" id="error" hidden role="alert"></div>
+        </section>
+
+        <section class="card player" id="player" aria-label="Output player">
+          <div class="heading">
+            <h2><i data-i="wave"></i>Output</h2>
+            <span class="separator"></span><span id="now"></span>
+            <div class="fill"></div>
+            <button id="punch" class="btn small" disabled><i data-i="punch"></i>Punch In</button>
+            <button id="sync" class="btn small" disabled><i data-i="metro"></i>Beat Sync</button>
+            <a id="download" class="btn small" download><i data-i="download"></i> <span>Download </span>WAV</a>
+          </div>
+          <div class="timeline" id="timeline">
+            <canvas id="waveform" aria-hidden="true"></canvas>
+            <input type="range" min="0" max="1" value="0" step="0.001" id="seek" aria-label="Seek in audio">
+            <div id="playhead"></div>
+            <div id="empty" hidden>Generate your first take to hear it here.</div>
+          </div>
+          <div class="row transport">
+            <button id="play" class="round" title="Play or pause" aria-label="Play"><i data-i="play"></i></button>
+            <button id="restart" class="icon" title="Return to start" aria-label="Return to start"><i data-i="start"></i></button>
+            <button id="loop" class="icon" title="Loop" aria-label="Loop" aria-pressed="false"><i data-i="loop"></i></button>
+            <div class="times"><span id="position">0:00</span><span> / </span><span id="total">0:00</span></div>
+            <div class="fill"></div>
+            <button id="mute" class="icon" aria-label="Mute" title="Mute"><i data-i="volume"></i></button>
+            <input type="range" id="volume" aria-label="Playback volume" min="0" max="1" step=".01" value=".8">
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+          <audio id="audition"></audio>
+        </section>
+
+        <section class="card recent">
+          <div class="heading"><h2><i data-i="history"></i>Recent takes</h2>
+            <a class="link" href="#library">View all<i data-i="right"></i></a>
+          </div>
+          <div id="recent"></div>
+        </section>
+      </div>
+
+      <div class="column right">
+        <section class="card source" id="source">
+          <div class="heading"><h2><i data-i="mic"></i>Voice</h2>
+            <span class="tag"><i data-i="chip"></i><span id="model">Qwen3-TTS</span></span>
+          </div>
+          <div class="tabs" role="group" aria-label="Voice source">
+            <button id="presetMode" aria-pressed="true"><i data-i="user"></i>Preset</button>
+            <button id="customMode" aria-pressed="false"><i data-i="heart"></i>Custom</button>
+            <button id="referenceMode" aria-pressed="false"><i data-i="audio"></i>Reference</button>
+          </div>
+          <div id="referenceArea" hidden>
+            <button id="uploadRef"><i data-i="upload"></i><span>Drop a sample or <strong>browse</strong><small>WAV, MP3, M4A, OGG, FLAC · 3–60 sec</small></span></button>
+            <input type="file" id="refFile" accept=".wav,.mp3,.m4a,.ogg,.flac" hidden>
+          </div>
+          <div class="voiceSelect">
+            <button id="voiceButton" aria-label="Choose voice">
+              <span class="avatar" id="avatar"></span>
+              <span class="identity"><strong id="voiceName">Ryan</strong><small id="description"></small></span>
+              <i data-i="down"></i>
+            </button>
+            <button id="sample" class="round" title="Play voice sample" aria-label="Play voice sample"><i data-i="play"></i></button>
+          </div>
+          <p id="refNote" hidden>Use a voice you have permission to use. Samples are saved locally. XTTS v2 is for non-commercial use under the CPML.</p>
+          <p id="customNote" hidden>The saved sample sets the tone and phrasing. <a class="link" href="#designer">Voice Designer<i data-i="right"></i></a></p>
+        </section>
+        <section class="card performance">
+          <div class="heading">
+            <h2><i data-i="sliders"></i>Performance</h2>
+            <button class="link subtle" id="reset"><i data-i="reset"></i>Reset</button>
+          </div>
+          <div class="pair" id="mood">
+            <label>Emotion<span class="select"><select id="emotion"></select><i data-i="down"></i></span></label>
+            <label>Tone<span class="select"><select id="tone"></select><i data-i="down"></i></span></label>
+          </div>
+          <label id="delivery" hidden>Delivery preset<span class="select"><select id="preset">
+            <option value="focused">Focused</option><option value="natural">Natural</option><option value="expressive">Expressive</option>
+          </select><i data-i="down"></i></span></label>
+          <div id="faders"></div>
+          <label id="directions">Voice direction <span class="optional">Optional</span>
+            <textarea id="direction" maxlength="600" placeholder="e.g. Speak like a late-night radio host."></textarea>
+          </label>
+          <details>
+            <summary><i data-i="tune"></i>Advanced controls<i data-i="down"></i></summary>
+            <div class="pair">
+              <label>Seed<input id="seed" type="number" min="0" max="4294967295" value="42"></label>
+              <label id="phrasing">Cadence<select id="pace"><option value="normal">Normal</option><option value="slow">Deliberate</option><option value="fast">Quick</option></select></label>
+            </div>
+            <div id="moreFaders"></div>
+            <p>Start a new line for a pause. Longer passages also split into sections automatically.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+    <section id="designer" hidden>
+      <div class="heading designTitle"><h1>Voice Designer</h1><span class="tag"><i data-i="chip"></i>Qwen3-TTS</span></div>
+      <div class="designGrid">
+        <section class="card designForm">
+          <div class="heading"><h2><i data-i="design"></i><label for="brief">Describe a voice</label></h2></div>
+          <p>Try an age, accent, vocal texture and speaking style.</p>
+          <textarea id="brief" maxlength="600" placeholder="A deep, grainy voice with a relaxed pace and a hint of a smile…">Female, 32 years old, a warm, clear mezzo-soprano with a soft, breathy edge. A late-night radio host speaking in a natural conversational rhythm, with a quiet smile and crisp consonants.</textarea>
+          <div class="row starters" id="starters" aria-label="Example descriptions"></div>
+          <div class="heading lineTitle">
+            <label for="auditionText">Audition script</label>
+            <label class="lang"><i data-i="globe"></i><select id="auditionLang" aria-label="Audition language"></select><i data-i="down"></i></label>
+          </div>
+          <textarea id="auditionText" maxlength="240" placeholder="Write a short line for all three voices to read.">The city is still awake. Stay with me for one more song.</textarea>
+          <div class="row scriptHelp"><span>Aim for 6–12 seconds of speech.</span><span id="lineCount"></span></div>
+          <button class="primary" id="designButton" disabled><i data-i="wave"></i>Generate 3 samples<kbd>Ctrl ↵</kbd></button>
+          <div id="designProgress"></div>
+          <div class="error" id="designError" hidden role="alert"></div>
+        </section>
+        <div class="designRack">
+          <section class="card player auditions">
+            <div class="heading">
+              <h2><i data-i="wave"></i>Auditions</h2>
+              <select id="designHistory" aria-label="Audition history" hidden></select>
+            </div>
+            <div id="candidates"></div>
+            <div id="designDetails" hidden>
+              <p id="designQuote"></p>
+              <button id="reuse" class="link"><i data-i="reset"></i>Load description &amp; script</button>
+            </div>
+          </section>
+          <section class="card savedPanel">
+            <div class="heading"><h2><i data-i="heart"></i>My voices</h2><span class="tag" id="voiceCount"></span></div>
+            <div id="favorites"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section id="library" hidden>
+      <div class="heading"><h1>Take library</h1><span class="tag" id="libraryCount"></span></div>
+      <div class="filters">
+        <label class="search"><i data-i="search"></i><input id="search" placeholder="Search scripts, voices or files" type="search" aria-label="Search takes"></label>
+        <select id="filter" aria-label="Filter by engine"><option value="">All engines</option><option>Qwen3-TTS</option><option>XTTS v2</option></select>
+        <button class="btn" id="refresh"><i data-i="reset"></i>Refresh</button>
+      </div>
+      <div class="card" id="list"></div>
+    </section>
+  </main>
+  <dialog id="dialog">
+    <div class="heading"><h2 id="dialogTitle"></h2><button id="close" class="icon" aria-label="Close"><i data-i="close"></i></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <dialog id="punchPanel" aria-labelledby="punchTitle">
+    <div class="heading">
+      <h2 id="punchTitle"><i data-i="punch"></i>Punch In</h2>
+      <span class="tag" id="punchVoice"></span>
+      <button class="icon" id="punchClose" aria-label="Close Punch In"><i data-i="close"></i></button>
+    </div>
+    <div id="punchLoad" role="status">Loading the take…</div>
+    <div id="punchBody" hidden>
+      <div class="cutMonitor">
+        <div id="cutGraph">
+          <canvas id="cutWave" aria-hidden="true"></canvas>
+          <div id="cutArea"></div><div id="cutHead" hidden></div>
+        </div>
+        <div class="row cutPlayer">
+          <button id="original" class="btn small"><i data-i="play"></i>Original</button>
+          <button id="context" aria-pressed="true" title="Include 1.25 seconds on either side"><i data-i="audio"></i>In context</button>
+          <span class="fill"></span><span id="cutLength"></span>
+        </div>
+      </div>
+      <div class="trimRow">
+        <label class="fader"><span class="row">Start<output for="cutStart" id="startTime"></output></span>
+          <input type="range" id="cutStart" aria-label="Start of line"></label>
+        <label class="fader"><span class="row">End<output for="cutEnd" id="endTime"></output></span>
+          <input type="range" id="cutEnd" aria-label="End of line"></label>
+        <button id="resetCut" class="icon" title="Reset boundaries" aria-label="Reset boundaries"><i data-i="reset"></i></button>
+      </div>
+      <div class="cutGrid">
+        <div class="cutScript">
+          <div class="row"><strong>Original script</strong><small id="cutTiming"></small></div>
+          <div id="cutLines" role="group" aria-label="Select a line"></div>
+        </div>
+        <div class="cutEditor">
+          <label for="cutText">Replacement line</label>
+          <textarea id="cutText" spellcheck="true" maxlength="12000" rows="3"></textarea>
+          <button class="primary" id="readings"><i data-i="wave"></i>Generate 3 readings</button>
+          <div id="cutProgress" role="status" hidden><span class="spinner"></span><span id="cutStage"></span><button id="cutCancel">Cancel</button></div>
+          <div id="cutOptions" role="group" aria-label="Play and select a reading"></div>
+          <p id="cutHint"></p>
+        </div>
+      </div>
+      <div class="cutFooter">
+        <small id="cutSummary">Your original take stays in Library.</small>
+        <button class="primary" id="commitCut" disabled><i data-i="check"></i>Save new take</button>
+      </div>
+    </div>
+    <div class="error" id="cutError" role="alert" hidden></div>
+  </dialog>
+  <dialog id="beats" aria-labelledby="beatTitle">
+    <div class="heading">
+      <h2 id="beatTitle"><i data-i="metro"></i>Beat Sync</h2>
+      <span class="tag" id="beatSource"></span>
+      <button id="beatClose" class="icon" aria-label="Close Beat Sync"><i data-i="close"></i></button>
+    </div>
+    <div class="beatInputs">
+      <label>Tempo <span class="optional">BPM</span><input id="bpm" type="number" value="128" min="30" max="300" step="0.01"></label>
+      <label>Bars<input id="bars" type="number" min="1" max="64" step="1" value="4"></label>
+      <label>Meter<select id="meter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/4</option></select></label>
+      <label>Vocal timing<select id="fit">
+        <option value="auto">Auto fit</option><option value="fill">Fill bars</option><option value="keep">Keep speed</option>
+      </select></label>
+    </div>
+    <div class="beatPlayer">
+      <div id="beatLine">
+        <canvas id="beatWave" aria-hidden="true"></canvas>
+        <div id="beatHead"></div>
+        <input type="range" min="0" max="1" step=".0001" value="0" id="beatSeek" aria-label="Seek in synced preview">
+        <span id="beatMessage" role="status">Preparing preview…</span>
+      </div>
+      <div class="row">
+        <button class="round" id="beatPlay" aria-label="Play preview"><i data-i="play"></i></button>
+        <button class="icon" id="beatStart" aria-label="Restart preview" title="Return to first beat"><i data-i="start"></i></button>
+        <button class="icon" id="beatLoop" aria-label="Loop preview" title="Loop preview" aria-pressed="true"><i data-i="loop"></i></button>
+        <span id="beatTime"></span><span class="fill"></span>
+        <button id="clickTrack" aria-pressed="false" title="Metronome for preview only"><i data-i="metro"></i>Click</button>
+      </div>
+    </div>
+    <label class="fader leadLabel">
+      <span class="row"><span>Start after</span><output id="leadAmount" for="lead">0 beats</output></span>
+      <input id="lead" type="range" min="0" max="15.75" value="0" step=".25" aria-label="Start after">
+    </label>
+    <div class="beatFeedback"><strong id="beatRatio"></strong><span id="beatExplanation"></span></div>
+    <div class="beatActions">
+      <select id="rate" aria-label="WAV sample rate">
+        <option value="48000">48 kHz · 24-bit</option><option value="44100">44.1 kHz · 24-bit</option><option value="24000">24 kHz · 24-bit</option>
+      </select>
+      <div class="fill"></div>
+      <button class="btn" id="saveBeat"><i data-i="download"></i>Export WAV</button>
+      <button class="primary" id="dragBeat"><i data-i="drag"></i>Drag to Live</button>
+    </div>
+    <p id="beatHint">Drag to Live saves the dry WAV and opens a floating window. Drag its blue strip to an audio track.</p>
+    <div id="beatSaved" hidden>
+      <div id="beatName"></div>
+      <button id="showBeat" class="link"><i data-i="folder"></i>Show in folder</button>
+      <a id="getBeat" class="link" download><i data-i="download"></i>Download copy</a>
+    </div>
+    <div class="error" id="beatError" role="alert" hidden></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
