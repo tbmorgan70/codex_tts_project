@@ -4,6 +4,8 @@
 
 ## Run the fast tests
 
+Before committing, install the [voice privacy checks](PRIVACY.md) in this clone. Run `python -m unittest test_voice_guard -v` with Git installed to test the hooks independently. These tests use temporary repositories, synthetic silence and a file-only Git transport.
+
 Use 64-bit CPython 3.11, FFmpeg with Rubber Band on PATH and the Windows .NET Framework compiler for the drag helper test. The fast suite generates temporary audio and exercises the UI assets, API, audio processing, editing and storage. It runs without PyTorch, downloaded models or personal recordings.
 
 ~~~powershell

@@ -11,6 +11,10 @@ if (-not $PythonExe) {
 }
 & $PythonExe -c 'import sys; assert sys.version_info[:2] in [(3,11),(3,12)], "Use Python 3.11 or 3.12"'
 if ($LASTEXITCODE -ne 0) { throw 'Unsupported Python version.' }
+if (Test-Path -LiteralPath '.git') {
+    & $PythonExe -I tools/voice_guard.py install
+    if ($LASTEXITCODE -ne 0) { throw 'Could not install Formant Git protections. See docs/PRIVACY.md.' }
+}
 if (-not (Test-Path -LiteralPath '.venv-qwen\Scripts\python.exe')) {
     & $PythonExe -m venv .venv-qwen
     if ($LASTEXITCODE -ne 0) { throw 'Virtual environment creation failed.' }

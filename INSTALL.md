@@ -20,6 +20,8 @@ If CPython is installed elsewhere, set `$python` to the full path of that execut
 
 ### 1. Install the web app and Qwen engine
 
+In a Git checkout, setup first installs the [voice privacy checks](docs/PRIVACY.md) for that repository. They protect commits and pushes even when Formant is closed. Existing clones and developers skipping setup can install the checks separately with `& $python -I tools/voice_guard.py install`. Reinstall after changing Python locations or updating the guard.
+
 ~~~powershell
 .\setup_qwen.ps1 -PythonExe $python
 $qwen = '.\.venv-qwen\Scripts\python.exe'
@@ -32,6 +34,7 @@ The setup script creates `.venv-qwen` and installs [PyTorch 2.7.1 and torchaudio
 If PowerShell cannot run scripts, use the equivalent commands below in place of the setup script.
 
 ~~~powershell
+if (Test-Path -LiteralPath .git) { & $python -I tools/voice_guard.py install }
 & $python -m venv .venv-qwen
 $qwen = '.\.venv-qwen\Scripts\python.exe'
 & $qwen -m pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu118
