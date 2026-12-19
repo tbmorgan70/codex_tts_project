@@ -1,0 +1,22 @@
+{
+  "model_name": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "text_file": "input/preset_voice_demo.txt",
+  "voice": "Ryan",
+  "language": "English",
+  "emotion": "natural",
+  "pace": "normal",
+  "instruct": "",
+  "seed": 42,
+  "device": "cuda:0",
+  "chunk_chars": 350,
+  "pause_ms": 200,
+  "volume_db": 0,
+  "generation": {
+    "temperature": 0.9,
+    "top_p": 1,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "max_new_tokens": 2048
+  },
+  "output_wav": "output/qwen/ryan_demo.wav"
+}

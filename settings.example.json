@@ -1,0 +1,11 @@
+{
+  "text_file": "input/sample_text.txt",
+  "language": "en",
+  "speed": 1,
+  "preset": "natural",
+  "seed": 42,
+  "prepare_references": true,
+  "speaker_wav": "voices/my_voice",
+  "output_wav": "output/xtts-demo.wav",
+  "model_name": "tts_models/multilingual/multi-dataset/xtts_v2"
+}

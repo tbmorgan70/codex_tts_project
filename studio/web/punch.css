@@ -1,0 +1,82 @@
+#punch{background:#ffffff08;color:#e3eaff;border-color:#ffffff40}
+#punch:hover:not(:disabled){background:#ffffff20}
+#punchPanel{width:min(876px,96%);max-height:95vh;overscroll-behavior:contain}
+#punchVoice{max-width:54%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#punchLoad{color:var(--muted);padding:20px 0}
+.cutMonitor{background:linear-gradient(120deg,#18233d,#101727);border-radius:12px;padding:15px 18px;color:white}
+#cutGraph{height:clamp(94px,15vh,145px);position:relative;cursor:pointer}
+#cutWave{width:100%;height:100%}
+#cutArea,#cutHead{position:absolute;top:0;bottom:18px;pointer-events:none}
+#cutArea{background:#477cff22;border-inline:2px solid #85aeff}
+#cutArea:before,#cutArea:after{content:"";position:absolute;top:0;width:7px;height:7px;background:#85aeff}
+#cutArea:after{right:0}
+#cutHead{border-left:2px solid white}
+.cutPlayer{margin-top:10px;gap:11px}
+#original{color:#1b2840;min-width:104px}
+#context{padding:7px 9px;color:#c3cde1;border-radius:7px;font-size:13px;border:1px solid #ffffff30}
+#context[aria-pressed=true]{background:#3157ad80;color:#fff;border-color:#6589eb}
+#context svg{width:16px;height:16px}
+#cutLength{font:13px var(--mono);color:#c4d1ed}
+.trimRow{display:grid;grid-template-columns:1fr 1fr auto;gap:20px;margin:15px 0 18px;align-items:center}
+.trimRow .fader{margin:0}
+.trimRow .fader .row{margin-bottom:2px}
+#resetCut{margin-right:-5px}
+.cutGrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px}
+.cutScript>.row{justify-content:space-between;gap:6px;flex-wrap:wrap}
+.cutScript strong,.cutEditor label{font-weight:610}
+#cutTiming{font-size:12px}
+#cutLines{margin-top:9px;max-height:clamp(186px,28vh,305px);overflow:auto;border:1px solid var(--line);border-radius:9px}
+.cutLine{display:flex;width:100%;align-items:baseline;justify-content:start;padding:12px;gap:12px;text-align:left;font-size:14px;line-height:1.45;white-space:normal;font-weight:450;overflow-wrap:anywhere}
+.cutLine span:first-child{font:12px var(--mono);color:var(--muted)}
+.cutLine+.cutLine{border-top:1px solid var(--line)}
+.cutLine:hover{background:#f5f7fd}
+.cutLine[aria-pressed=true]{color:#1b44c6;background:var(--tint);box-shadow:inset 3px 0 0 var(--blue);font-weight:550}
+.cutLine[aria-pressed=true] span:first-child{color:var(--blue)}
+.cutLine:focus-visible{outline-offset:-3px}
+#cutText{margin:9px 0 10px;width:100%;padding:10px 12px;border:1px solid #cfd7e6;border-radius:9px;min-height:72px;height:83px;font-size:16px;line-height:1.45}
+#punchPanel .primary,#cutProgress{height:41px;font-size:14px}
+#cutProgress{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--blue);background:var(--tint);padding:5px 10px;border-radius:8px;font-size:13px;height:auto;min-height:41px}
+#cutProgress .spinner{flex:none}
+#cutOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}
+.cutOption{border-radius:9px;border:1px solid #d7deed;font-size:13px;gap:6px;padding:8px 3px;text-align:left}
+.cutOption svg{color:var(--blue);width:17px}
+.cutOption small{display:block;font:11px var(--mono);margin-top:3px}
+.cutOption:disabled{opacity:.72}
+.cutOption[aria-pressed=true],.cutOption:hover{border-color:#6290f9;color:#2347be;background:var(--tint)}
+#cutHint{font-size:12px;line-height:1.45;margin-top:8px}
+.cutFooter{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
+#commitCut{width:auto;padding:0 18px}
+@media(min-width:851px) and (max-width:1120px),(max-width:630px){
+ #player .separator,#now,#download span{display:none}
+ .player .heading{gap:6px}
+ .player .heading .small{padding:0 8px}
+}
+@media(max-width:670px){
+ #punchPanel{padding:17px;max-height:96vh}
+ .cutGrid{grid-template-columns:minmax(0,1fr);gap:13px}
+ #cutLines{max-height:121px}
+ .cutLine{padding:8px 9px}
+ .trimRow{gap:11px;margin:10px 0 12px}
+ .trimRow output{font-size:11px}
+ .cutMonitor{padding:12px}
+ .cutPlayer{gap:7px}
+ #original{min-width:0}
+ #context{gap:4px;padding:7px;font-size:12px}
+ #cutLength{font-size:11px}
+ .cutOption{font-size:12px;gap:2px}
+ #cutText{height:72px}
+ .cutFooter{margin-top:12px;padding-top:12px}
+ .cutFooter small{font-size:12px}
+}
+@media(max-width:470px){
+ #player .heading{flex-wrap:wrap}
+ #player .heading #now{display:block;max-width:55%}
+ #player .heading .fill{flex-basis:100%;height:0}
+ #player .heading .small{flex:1}
+ #cutGraph{height:75px}
+ #context svg,.cutOption svg{display:none}
+ .cutOption.listening{background:#d5e0ff}
+ #punchVoice{max-width:42%}
+ .trimRow .row{flex-wrap:wrap}
+ #commitCut{padding:0 10px}
+}

@@ -1,75 +1,58 @@
-# Voice Workflow
+# Command-line voice workflows
 
-## Reference Preparation
+Use PowerShell in the repository root after [installation](../INSTALL.md). The GUI and these runners use the same model families. Use the [studio](../FORMANT.md) when you need saved line boundaries, Voice Designer, Punch In or Beat Sync.
 
-Use recordings you are authorized to use for voice cloning.
+## Qwen preset voices
 
-For a given voice, begin with two to five clips that are:
+`run_qwen.py` uses Qwen3-TTS 1.7B CustomVoice. The runner reads `settings.qwen.json` if present and otherwise uses [settings.qwen.example.json](../settings.qwen.example.json). Copy the example to the private file to save your own defaults. Use `--config` for another settings file.
 
-- Clear, single-speaker speech with no music, overlapping speakers, or heavy effects.
-- Consistent in tone and recording environment.
-- About 6-15 seconds each. A small curated set is more useful than one long, mixed recording.
-- Free of long silence, clipped audio, strong reverb, and aggressive compression.
+~~~powershell
+$qwen = '.\.venv-qwen\Scripts\python.exe'
+& $qwen run_qwen.py --list-voices
+& $qwen run_qwen.py --dry-run --compare
+& $qwen run_qwen.py --offline --device cpu --voice Aiden --emotion calm --pace slow --instruct "Keep the first sentence close and quiet." --text "We have one more song." --output output/qwen/close.wav
+~~~
 
-The runner accepts a single audio path or a folder. Folder input uses supported audio files in filename order:
+Use `cuda:0` on a supported GPU. The [PowerShell wrapper](../run_qwen.ps1) accepts the same options. After the [preset download](../INSTALL.md#first-install), `--offline` loads the project cache by default. The CLI can contact Hugging Face when that flag is omitted.
 
-`*.wav`, `*.mp3`, `*.flac`, `*.m4a`, `*.ogg`
+| Control | How to use it |
+| --- | --- |
+| `--voice` | Ryan, Aiden, Vivian, Serena, Uncle_Fu, Dylan, Eric, Ono_Anna or Sohee |
+| `--text` or `--text-file` | Choose one. A file in the config takes precedence over inline text unless overridden on the command line. |
+| `--emotion` | natural, calm, excited, serious, happy, sad or whisper |
+| `--pace` and `--instruct` | slow, normal or fast, plus free-form performance direction. The model interprets the prompt. Use Beat Sync for an exact duration. |
+| `--compare` | Render natural, calm and excited with the same voice, text, seed and generation settings. |
+| `--seed` | Hold the seed constant while comparing delivery. Hardware and model revisions can still affect a result. |
+| JSON only | Set `language`, `chunk_chars`, `pause_ms`, `volume_db` and sampling values under `generation`. Use `--dry-run` to check the effective instructions and text chunks. |
 
-Do not heavily denoise, gate, compress, or EQ references. Light repair is appropriate only when it removes a clear defect such as low-frequency rumble or persistent background noise.
+The runner keeps WAV and JSON together. If a name is in use, a numbered suffix protects the earlier files. The JSON includes the text, settings, generation time, model information and package versions. Treat it as private.
 
-## Configuration
+## XTTS reference voices
 
-Start from `settings.example.json`.
+Follow [XTTS setup and model terms](../INSTALL.md#add-reference-voices-with-xtts-v2) before rendering. Start with [settings.example.json](../settings.example.json). The runner uses `settings.json` when it exists. Set `text_file` to a UTF-8 script or remove that property and supply `text`. Use a different `output_wav` for each render you want to keep. The XTTS runner writes to that exact name.
 
-```json
-{
-  "text_file": "input/my_script.txt",
-  "language": "en",
-  "speed": 1.0,
-  "preset": "natural",
-  "seed": 42,
-  "speaker_wav": "voices/my_voice",
-  "output_wav": "output/my_voice_take.wav"
-}
-```
+For `speaker_wav`, use one authorized audio file or a folder of clips from the same speaker. Try two to five clean clips of 6–15 seconds each. Avoid music, reverb, overlapping voices, clipped peaks and heavy denoising. Files are read in name order, directly inside the folder. WAV, MP3, FLAC, M4A and OGG are supported. Use distinct stems so the prepared files have distinct names.
 
-Use `text_file` for scripts. If it is absent, the runner falls back to the inline `text` value.
+~~~powershell
+.\.venv\Scripts\python.exe run_xtts.py
+~~~
 
-## Delivery Presets
+### How reference preparation works
+
+With `prepare_references` enabled, the CLI creates `prepared/<name>_xtts.wav` beside each source. It converts to mono at 24 kHz, trims quiet edges, applies a 70 Hz high-pass filter and normalizes the peak to −1 dBFS. Originals stay untouched. Prepared files are reused until the source has a newer modification time. A folder named `prepared` is used directly. To use raw audio, set `prepare_references` to `false`.
+
+For a manual preparation pass, use this command. It regenerates the prepared copies. The web worker prepares its own temporary copies for each render.
+
+~~~powershell
+.\.venv\Scripts\python.exe prepare_references.py .\voices\my_voice
+~~~
+
+### Delivery presets
 
 | Preset | Intended use | Temperature | Top-p | Top-k | Repetition penalty |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `focused` | Tighter, more controlled takes | 0.35 | 0.75 | 30 | 7.0 |
-| `natural` | Balanced default | 0.75 | 0.85 | 50 | 5.0 |
+| `focused` | More controlled takes | 0.35 | 0.75 | 30 | 7.0 |
+| `natural` | Balanced starting point | 0.75 | 0.85 | 50 | 5.0 |
 | `expressive` | More animated variations | 0.95 | 0.95 | 100 | 3.0 |
 
-A fixed `seed` makes comparison renders more repeatable. Use the same voice set, text, speed, and seed when evaluating presets.
-
-The four sampling values may be supplied directly in `settings.json` to override the selected preset:
-
-```json
-{
-  "preset": "natural",
-  "temperature": 0.65,
-  "top_p": 0.9,
-  "top_k": 60,
-  "repetition_penalty": 4.5
-}
-```
-
-## Practical Iteration
-
-1. Make a natural-speed `natural` baseline.
-2. Render `focused` and `expressive` with the same seed.
-3. Choose the closest take before changing more than one thing.
-4. Adjust speed only after selecting a delivery style.
-5. Keep output filenames descriptive, including voice, text, preset, speed, and seed.
-
-## Run
-
-```powershell
-$env:COQUI_TOS_AGREED = "1"
-.\.venv\Scripts\python.exe run_xtts.py
-```
-
-The runner prints the chosen reference files and generation settings before it synthesizes.
+Start at `speed` 1.0 with a fixed `seed`. Change only the preset, compare the results, then adjust speed. To override any of the four sampling controls, put `temperature`, `top_p`, `top_k` or `repetition_penalty` at the top level of `settings.json`. The console reports the selected files and effective settings.
