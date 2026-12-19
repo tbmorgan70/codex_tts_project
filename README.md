@@ -48,6 +48,6 @@ Import UTF-8 TXT or Markdown, paste a script, or drop a script and recording tog
 - Use recordings you have permission to use. Review the [XTTS v2 model license](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt) before working with that engine and check the terms for your chosen [Qwen models](https://github.com/QwenLM/Qwen3-TTS).
 - The app listens on IPv4 loopback for a single trusted user. Keep it local. Other processes on this PC can reach it.
 - Back up `input/`, `voices/`, `output/` and your personal settings separately. A saved voice needs its entire folder. A take needs its WAV, matching JSON and original voice source for later edits. Browser drafts live in that browser profile.
-- Recordings, model weights, private scripts, local settings, caches and virtual environments are excluded from the current source tree. Older commits retain the files tracked at the time.
+- This is a source-only repository. Formant ignores private data by default. The Windows setup installs local Git checks for commits and pushes, including files deleted in a later commit. On an existing clone, run `python -I tools/voice_guard.py install` once. See [Keeping voices local](docs/PRIVACY.md) for coverage and limits.
 
 For the layout, test commands and release checks, see [Development](docs/DEVELOPMENT.md).

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Voice privacy
+
+- Default to source files and reviewed examples. Ignore local references, custom voices, take metadata, generated recordings, archives and model data.
+- Install repository-local commit and push checks during Windows setup. The push check inspects intermediate commits as well as the final version. [Install on an existing checkout](docs/PRIVACY.md).
+- Added offline Git tests using synthetic fixtures and temporary local repositories.
+
 ## v0.3.0 - 2026-12-19
 
 Formant adds a local Windows voice studio to the existing command-line tools. [Installation](INSTALL.md) · [Studio guide](FORMANT.md) · [Migration](INSTALL.md#move-an-existing-project)
