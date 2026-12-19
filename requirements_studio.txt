@@ -1,0 +1,7 @@
+# Web server, local audio processing and model-free tests (Python 3.11).
+fastapi==0.143.0
+pydantic==2.14.0
+uvicorn==0.54.0
+httpx==0.28.1
+soundfile==0.14.0
+numpy==2.4.6
